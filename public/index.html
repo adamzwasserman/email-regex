@@ -40,9 +40,16 @@
   "description": "The email validation regex you should actually use, backed by analysis of 5.28 million real addresses. RFC 5321 supersedes 5322 for practical SMTP validation.",
   "author": {
     "@type": "Person",
+    "@id": "https://adamzacharywasserman.com/#person",
     "name": "Adam Zachary Wasserman",
     "url": "https://adamzacharywasserman.com",
-    "sameAs": ["https://adamzacharywasserman.com", "https://hackernoon.com/u/azw", "https://github.com/adamzwasserman"]
+    "sameAs": [
+      "https://adamzacharywasserman.com",
+      "https://orcid.org/0009-0002-8865-6583",
+      "https://github.com/adamzwasserman",
+      "https://www.wikidata.org/wiki/Q140256458",
+      "https://hackernoon.com/u/azw"
+    ]
   },
   "publisher": { "@type": "Organization", "name": "Honest", "url": "https://honestcode.software" },
   "mainEntityOfPage": "https://emailregex.honestcode.software/",
@@ -60,7 +67,7 @@
   "@type": "Dataset",
   "name": "Character distribution of real-world email mailbox names",
   "description": "Analysis of 5,280,739 email addresses showing that 82% use only ASCII alphanumeric characters, 97% use only ASCII alphanumeric plus dots, and ~100% use only ASCII alphanumeric, dots, and dashes. 99% confidence level, 0.055% margin of error.",
-  "creator": { "@type": "Person", "name": "Adam Zachary Wasserman" },
+  "creator": { "@type": "Person", "@id": "https://adamzacharywasserman.com/#person", "name": "Adam Zachary Wasserman", "url": "https://adamzacharywasserman.com" },
   "variableMeasured": "Character classes present in email mailbox names",
   "measurementTechnique": "Frequency analysis of a 5.28M-address sample"
 }
