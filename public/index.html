@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Email Validation Regex That Works in the Real World</title>
-<meta name="description" content="The email validation regex you should actually use, backed by analysis of 5.28 million real addresses. RFC 5321 vs 5322, a live regex tester, an annotated cookbook, and a log-redaction playground.">
+<title>Email Validation Regex (RFC 5321/5322) — Online Tester</title>
+<meta name="description" content="Copy a 99.999%-accurate email validation regex backed by 5.28M real addresses (RFC 5321 vs 5322). Ready in JS, Python, Go, Java + live online tester.">
 <link rel="canonical" href="https://emailregex.honestcode.software/">
 <meta name="author" content="Adam Zachary Wasserman">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="The Real-World Email Regex">
-<meta property="og:description" content="The email regex you should actually use, backed by analysis of 5.28 million real addresses. Live tester, annotated cookbook, redaction playground.">
+<meta property="og:title" content="Email Validation Regex (RFC 5321/5322) — Online Tester">
+<meta property="og:description" content="Copy a 99.999%-accurate email validation regex backed by 5.28M real addresses (RFC 5321 vs 5322). Ready in JS, Python, Go, Java + live online tester.">
 <meta property="og:url" content="https://emailregex.honestcode.software/">
 <meta property="og:site_name" content="Honest">
 <meta property="og:image" content="https://emailregex.honestcode.software/og.png">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Real-World Email Regex, backed by 5.28 million real addresses.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Real-World Email Regex">
-<meta name="twitter:description" content="The email regex you should actually use, backed by analysis of 5.28 million real addresses.">
+<meta name="twitter:title" content="Email Validation Regex (RFC 5321/5322) — Online Tester">
+<meta name="twitter:description" content="Copy a 99.999%-accurate email validation regex backed by 5.28M real addresses (RFC 5321 vs 5322). Ready in JS, Python, Go, Java + live online tester.">
 <meta name="twitter:image" content="https://emailregex.honestcode.software/og.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,9 +65,35 @@
   },
   "mainEntityOfPage": "https://emailregex.honestcode.software/",
   "datePublished": "2026-06-08",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-11",
   "keywords": "email regex, email validation regex, RFC 5321, RFC 5322, email address validation, regex cookbook, email regex python, email regex javascript",
   "proficiencyLevel": "Expert"
+}
+</script>
+
+<!-- Structured data: SoftwareApplication (Interactive Tester) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://emailregex.honestcode.software/#tester",
+  "name": "Email Validation Regex Online Tester",
+  "description": "Interactive browser-based email validation regex tester, multi-language cookbook, and log-redaction playground backed by analysis of 5.28 million real addresses.",
+  "url": "https://emailregex.honestcode.software/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "dateModified": "2026-12-11",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://adamzacharywasserman.com/#person",
+    "name": "Adam Zachary Wasserman",
+    "url": "https://adamzacharywasserman.com"
+  }
 }
 </script>
 
@@ -93,42 +119,47 @@
     {
       "@type": "Question",
       "name": "Can you validate an email address with regex?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for practical purposes. RFC 5321 restricts the domain portion of an SMTP address to ASCII letters, digits, and hyphens, which is straightforward to match. The mailbox portion has more latitude, but real-world data shows that matching ASCII alphanumeric characters, dots, and dashes covers better than 99.999% of consumer email addresses." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for practical purposes. RFC 5321 restricts the domain to ASCII letters, digits, and hyphens, which is straightforward to match. The mailbox has more latitude, but real-world data shows that matching ASCII alphanumeric characters, dots, and dashes covers better than 99.999% of consumer addresses. What regex cannot tell you is whether the address actually exists. For that, send a verification link." }
     },
     {
       "@type": "Question",
       "name": "Should I use RFC 5321 or RFC 5322 for email validation?",
-      "acceptedAnswer": { "@type": "Answer", "text": "RFC 5321 supersedes RFC 5322 for the practical question of what constitutes a valid SMTP email address. RFC 5322 treats an email address as a generic message header and permits comments and folded whitespace; RFC 5321 restricts the domain to ASCII letters, digits, and hyphens. For real SMTP delivery, RFC 5321 has the final word." }
+      "acceptedAnswer": { "@type": "Answer", "text": "RFC 5321. It governs SMTP, which is how email is actually transmitted, and it restricts the domain to ASCII letters, digits, and hyphens. RFC 5322 describes generic message headers and permits comments and folded whitespace that never appear in deliverable addresses." }
     },
     {
       "@type": "Question",
       "name": "What email regex should I actually use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "For most signup, contact-form, and log-parsing use cases, match ASCII alphanumeric characters, single dots, and dashes in the mailbox, an @ sign, and a DNS-parsable domain. This achieves five-nines accuracy against real-world addresses. To confirm an address actually exists, send a verification link (fire-and-forget) rather than relying on the regex alone." }
+      "acceptedAnswer": { "@type": "Answer", "text": "For signup, contact forms, and log parsing, match ASCII alphanumeric characters, single dots, and dashes in the mailbox, an @, and a DNS-parsable domain. That is the practical default at the top of this page. Confirm existence with a fire-and-forget verification link rather than trusting the string alone." }
     },
     {
       "@type": "Question",
-      "name": "Is it worth validating every RFC 5322 edge case?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Edge cases such as quoted strings, parenthesised comments, and folded whitespace are theoretically valid but occur with infinitesimal frequency in the wild. In a sample of 5.28 million addresses, exactly one contained Unicode characters. Scoping the regex to real-world inputs is the simplest thing that could possibly work." }
+      "name": "Why not just match every RFC 5322 edge case?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because those cases almost never occur. In 5.28 million addresses, exactly one used Unicode and only 27 used a plus sign. Spending your time on quoted strings and parenthesised comments is optimising for inputs that do not exist. Ask what the simplest thing that could possibly work is, then build that." }
     },
     {
       "@type": "Question",
       "name": "Can regex match balanced parentheses?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not with a formally regular expression. Balanced parentheses form the Dyck language, which is context-free, not regular, and the pumping lemma proves no finite automaton can count nesting depth. Engines that extend beyond regular languages can: PCRE and Perl through recursion with (?&name), and .NET through balancing groups. JavaScript has neither, so you must either unroll to a fixed depth or, better, count with a one-pass linear scan." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Not with a formally regular expression: balanced parentheses form the Dyck language, which is context-free, not regular, and the pumping lemma proves no finite automaton can count nesting depth. Real engines that go beyond regular languages can: PCRE and Perl via recursion ((?&name)), and .NET via balancing groups. JavaScript has neither, so in the browser you must either unroll to a fixed depth or, better, count with a one-pass linear scan. See balancing parentheses above." }
     },
     {
       "@type": "Question",
       "name": "Is a plus sign valid in an email address?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A plus sign is legal in the mailbox under RFC 5321, and Gmail and others use it for sub-addressing. It is rare in practice (about 0.00051% of real addresses), so a strict realistic regex may omit it; if you support plus-addressing, include it in the mailbox character class." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A plus sign is legal in the mailbox under RFC 5321, and Gmail and others use it for sub-addressing (you+tag@gmail.com). It is rare in real data (about 0.00051% of addresses), so the strict realistic pattern omits it; if you support plus-addressing, add + to the mailbox character class, or switch the tester to ludicrous speed to see it accepted." }
     },
     {
       "@type": "Question",
       "name": "Are email addresses case sensitive?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The domain is case insensitive. The mailbox is technically case sensitive per RFC 5321, but in practice almost every provider treats it case insensitively. For validation, accept both cases; for storage and comparison, lowercase the domain and, pragmatically, the whole address." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The domain is case insensitive. The mailbox is technically case sensitive per RFC 5321, but in practice nearly every provider treats it case insensitively. Validate both cases; when storing and comparing, lowercase the domain, and pragmatically the whole address." }
     },
     {
       "@type": "Question",
       "name": "What is the best email validation regex in JavaScript?",
-      "acceptedAnswer": { "@type": "Answer", "text": "In JavaScript use /^[A-Za-z0-9](?:[A-Za-z0-9-]|\\.(?!\\.)){0,62}[A-Za-z0-9]@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$/ and call .test(value). It matches ASCII alphanumeric, single dots, and dashes, covering better than 99.999% of real addresses. Confirm the address exists with a verification email." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Use the realistic pattern and call .test(). It matches ASCII alphanumeric, single dots, and dashes, which covers better than 99.999% of real addresses. Copy it (and the Python, Java, Go, PHP, C#, and Ruby versions) from the email regex in every language above." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I redact emails from large log files quickly?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compile a single regex and apply it across the file in one pass rather than iterating character by character. Try it in the redaction playground above. A compiled pattern can process hundreds of millions of lines on a laptop in minutes." }
     }
   ]
 }
